@@ -1,0 +1,17 @@
+/**
+ * Cloudflare Workers Configuration
+ * Architecture: Workers with Static Assets
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "anth-pro-v1",
+	"main": "functions/api/contact.js",
+	"compatibility_date": "2025-01-01",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	}
+}

@@ -1,0 +1,421 @@
+:root {
+    --bg-color: white;
+    --text-color: #1a1a1a;
+    --accent-color: rgb(0, 204, 61); /* Technical Green (Vibrant) */
+    --accent-dim: rgba(0, 204, 61, 0.05); /* Very subtle tint */
+    --border-color: #e5e5e5;
+    --card-bg: white;
+    --font-ui: 'Varela Round', sans-serif;
+    --font-mono: 'Hack', monospace;
+    --spacing-unit: 1rem;
+}
+
+/* Base Reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-ui);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { 
+    color: var(--accent-color); 
+    text-decoration: none; 
+    border-bottom: 1px solid transparent;
+    transition: 0.2s ease;
+}
+a:hover { 
+    border-bottom-color: var(--accent-color);
+    opacity: 0.8;
+}
+
+/* Grid & Layout */
+.spec-sheet {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, .tagline, .badge, label, .btn {
+    font-family: var(--font-ui); /* Cleaner look, less strict */
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #000;
+}
+
+.tagline {
+    font-family: var(--font-mono);
+    color: #555;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    border-right: 2px solid var(--accent-color);
+    padding-right: 5px;
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: var(--accent-color); }
+}
+
+/* Class to stop blinking when done if desired, but constant blink is often fine for a "prompt" look */
+.tagline.done {
+    border-right: none;
+}
+
+.section-title {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: #666;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.1em;
+}
+
+/* Header */
+.header {
+    margin-bottom: 4rem;
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.header.scrolled {
+    padding: 1rem 0;
+    border-bottom-color: var(--border-color);
+}
+
+.header-meta {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.badge {
+    background: #f4f4f5;
+    color: #333;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+}
+
+/* Sections */
+.section {
+    margin-bottom: 4rem;
+    opacity: 0;
+}
+
+.intro p {
+    font-size: 1.15rem;
+    color: #333;
+    max-width: 700px;
+    line-height: 1.7;
+}
+
+.highlight {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+/* Specs Grid */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: transparent;
+    border-top: 2px solid var(--border-color); /* Minimal top border instead of box */
+    padding-top: 1rem;
+    transition: border-color 0.2s;
+}
+
+.card:hover {
+    border-color: var(--accent-color);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.card-icon {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+    /* Invert required if icons are white. If user wants "clean icons", simple black SVG is best.
+       Assuming current icons are white, we invert them to be black. */
+    filter: invert(1); 
+}
+
+.card h3 {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.spec-list {
+    list-style: none;
+    font-size: 0.95rem;
+    color: #444;
+}
+
+.spec-list li {
+    margin-bottom: 0.4rem;
+    position: relative;
+    padding-left: 1rem;
+}
+.spec-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--border-color);
+}
+
+/* Timeline */
+.timeline {
+    border-left: 1px solid var(--border-color);
+}
+
+.timeline-item {
+    margin-bottom: 2rem;
+    padding-left: 2rem;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -3px;
+    top: 6px;
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    border: 1px solid #999;
+    border-radius: 50%;
+}
+
+.timeline-item:hover::before {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.time {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #888;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.details h3 { 
+    font-size: 1.1rem; 
+    margin-bottom: 0.1rem; 
+    color: #000;
+}
+
+.details .loc { 
+    font-size: 0.9rem; 
+    color: #666; 
+    font-style: italic;
+    margin-bottom: 0.75rem; 
+    display: block; 
+}
+.details p { 
+    font-size: 0.95rem; 
+    color: #444; 
+    max-width: 650px;
+}
+
+/* Contact Form - Clean & Minimal */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem;
+}
+
+.retro-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    margin-bottom: 0.5rem;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    background: #f9f9f9;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 0.75rem;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    background: #fff;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-dim);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--text-color);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    background: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+.btn-icon { background: transparent; padding: 0.5rem; border: 1px solid var(--border-color); border-radius: 4px; color: var(--text-color); }
+.btn-icon:hover { background: #f4f4f5; border-color: #ccc; }
+.btn-primary { background: transparent; color: var(--text-color); border: 1px solid var(--border-color); }
+.btn-primary:hover { border-color: var(--text-color); background: transparent; color: var(--text-color); }
+
+.icon { width: 16px; height: 16px; filter: invert(0); /* Ensure black icons stay black */ }
+/* Special case: If SVGs are white by default, invert them. Checking icon files later. */
+
+/* Direct Contact Links */
+.direct-contact h3 {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    margin-bottom: 1.5rem;
+    color: #666;
+}
+
+.contact-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    color: #333;
+    background: #f9f9f9;
+    font-weight: 500;
+    transition: 0.2s;
+    border: 1px solid transparent;
+}
+
+.action-btn:hover {
+    background: white;
+    border-color: var(--border-color);
+    color: var(--accent-color);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.action-btn .icon {
+    width: 18px;
+    height: 18px;
+    opacity: 0.6;
+}
+
+/* Footer & Utils */
+.footer {
+    margin-top: 5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.8rem;
+    color: #888;
+    text-align: center;
+}
+
+.link-btn { color: #888; text-decoration: underline; background: none; border: none; cursor: pointer; }
+.hidden { display: none !important; }
+.qr-container img { margin-top: 1rem; border: 1px solid #eee; padding: 0.5rem; border-radius: 4px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Mobile */
+@media (max-width: 768px) {
+    .header { flex-direction: column; gap: 1.5rem; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .specs .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* PRINT STYLES - CRITICAL */
+@media print {
+    .spec-sheet { width: 100%; max-width: none; padding: 0; min-height: auto; }
+    body { background: #fff; color: #000; font-size: 11pt; }
+    
+    .section, .header { animation: none; opacity: 1; transform: none; margin-bottom: 1.5rem; page-break-inside: avoid; }
+    .section-title { margin-bottom: 1rem; color: #000; border-color: #000; }
+    
+    a { text-decoration: none; color: #000 !important; }
+    .highlight { color: #000 !important; font-weight: bold; }
+    
+    /* Reveal URLs in footer/links */
+    a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; color: #444; }
+    
+    /* Hide interactive elements */
+    .retro-form, #qr-trigger, .btn-primary, #view-cookies, .header-contact { display: none; }
+    
+    .contact-grid { display: block; }
+    .direct-contact { border: none; }
+    .contact-actions { display: block; }
+    .action-btn { background: none; padding: 0; margin-bottom: 0.5rem; color: #000; border: none; }
+    .action-btn .icon { display: none; }
+    
+    .timeline { border-left-color: #ccc; }
+    .timeline-item::before { border-color: #000; }
+}
