@@ -14,9 +14,7 @@
     <link rel="canonical" href="https://anth.pro">
 
     <!-- Font: Varela Round -->
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
-    </style>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');</style>
 
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
@@ -28,27 +26,34 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
 </head>
 <body>
+    <a href="#profile" class="skip-link">Skip to main content</a>
     <main class="spec-sheet">
         
         <!-- HEADER -->
         <header class="header">
             <div class="header-content">
                 <h1 class="name">Anthony Capobianco</h1>
-                <h2 class="tagline" id="typing-tagline">Junior Fullstack .NET Developer // C++ Systems Engineer // Based in Charleroi, Belgium</h2>
+                <h2 class="tagline" id="typing-tagline" aria-label="Junior Fullstack .NET Developer // Systems Engineer">Junior Fullstack <abbr title="dotnet">.NET</abbr> Developer // C++ Systems Engineer // Based in Charleroi, Belgium</h2>
             </div>
-            <nav class="header-contact">
-                <a href="#contact" class="btn btn-primary">Contact</a>
+            <nav class="header-contact" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="#profile">Profile</a></li>
+                    <li><a href="#contributions">OSS</a></li>
+                    <li><a href="#specs">Specs</a></li>
+                    <li><a href="#experience">Exp</a></li>
+                    <li><a href="#contact" class="btn btn-primary">Contact</a></li>
+                </ul>
             </nav>
         </header>
 
         <!-- INTRO -->
-        <section class="section intro">
-            <h2 class="section-title">01 / Profile</h2>
+        <section class="section intro" id="profile" aria-labelledby="profile-title">
+            <h2 class="section-title" id="profile-title">01 / Profile</h2>
             <div class="content block-text">
                 <p>
                     <span class="highlight">Architect of High-Precision Systems.</span> 
                     I bridge the gap between enterprise-grade web applications and low-level system infrastructure.
-                    Currently specializing in <span class="highlight">ASP.NET Core</span> & <span class="highlight">Cybersecurity</span>, 
+                    Currently specializing in <span class="highlight">ASP<abbr title="dotnet">.NET</abbr> Core</span> & <span class="highlight">Cybersecurity</span>, 
                     my background is rooted in rigorous <span class="highlight">C++ engineering</span> where strict adherence to standards, and code quality (zero-failure logic, implementing best practices) are paramount.
                     <br><br>
                     Employers benefit from substantial hiring incentives (Tremplin 24+, Impulsion 12mo+) in Belgium.
@@ -57,117 +62,118 @@
         </section>
 
         <!-- VERIFIABLE WORK (NEW) -->
-        <section class="section contributions">
-            <h2 class="section-title">02 / Open Source Contributions</h2>
+        <section class="section contributions" id="contributions" aria-labelledby="contributions-title">
+            <h2 class="section-title" id="contributions-title">02 / Open Source Contributions</h2>
             <div class="timeline">
-                <div class="timeline-item">
-                    <span class="time">2022 - Core Contributor</span>
+                <article class="timeline-item">
+                    <time class="time">2022 - Core Contributor</time>
                     <div class="details">
-                        <h3>Bitcoin Core Network Fix <a href="https://github.com/bitcoin/bitcoin/pull/26399" target="_blank" class="badge">PR #26399</a></h3>
+                        <h3>Bitcoin Core Network Fix <a href="https://github.com/bitcoin/bitcoin/pull/26399" target="_blank" class="badge" aria-label="PR #26399 on GitHub (opens in new tab)">PR #26399</a></h3>
                         <p>
                             Resolved a critical peer-triggerable logic error (Issue #24049) regarding signed-integer overflow in the P2P networking layer. 
                             Implemented saturated increments to ensure <code>nScore</code> stability within defined behavior.
                         </p>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <span class="time">Author & Lead</span>
+                </article>
+                <article class="timeline-item">
+                    <time class="time">Author & Lead</time>
                     <div class="details">
-                        <h3>mkcxx Build System <a href="https://github.com/ViralTaco/mkcxx" target="_blank" class="badge">GitHub</a></h3>
+                        <h3>mkcxx Build System <a href="https://github.com/ViralTaco/mkcxx" target="_blank" class="badge" aria-label="mkcxx GitHub Repository (opens in new tab)">GitHub</a></h3>
                         <p>
                             Automated orchestration tool for CMake, designed to simplify C++ build processes and dependency management through shell scripting.
                         </p>
                     </div>
-                </div>
-                 <div class="timeline-item">
-                    <span class="time">Contributor</span>
+                </article>
+                 <article class="timeline-item">
+                    <time class="time">Contributor</time>
                     <div class="details">
-                        <h3>Belgian eID Middleware <a href="https://github.com/Fedict/eid-mw" target="_blank" class="badge">Repo</a></h3>
+                        <h3>Belgian eID Middleware <a href="https://github.com/Fedict/eid-mw" target="_blank" class="badge" aria-label="eID Middleware Repository (opens in new tab)">Repo</a></h3>
                         <p>
                             Contributor to the national digital identity infrastructure (eid-mw), used for secure authentication and digital signatures by millions of citizens.
                         </p>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- SKILLS / SPECS -->
-        <section class="section specs">
-            <h2 class="section-title">03 / Technical Specs</h2>
+        <section class="section specs" id="specs" aria-labelledby="specs-title">
+            <h2 class="section-title" id="specs-title">03 / Technical Specs</h2>
             <div class="grid-3">
-                <div class="card">
-                    <div class="card-header">
-                        <img src="assets/icons/dotnet.svg" alt="" class="card-icon">
-                        <h3>.NET Ecosystem</h3>
-                    </div>
+                <article class="card">
+                    <header class="card-header">
+                        <img src="assets/icons/dotnet.svg" alt="" class="card-icon" aria-hidden="true">
+                        <h3><abbr title="dotnet">.NET</abbr> Ecosystem</h3>
+                    </header>
                     <ul class="spec-list">
-                        <li><strong>C# / .NET 8</strong> (ASP.NET Core)</li>
+                        <li><strong>C# / <abbr title="dotnet">.NET</abbr> 8</strong> (ASP<abbr title="dotnet">.NET</abbr> Core)</li>
                         <li><strong>Blazor & Angular</strong> (Frontend)</li>
                         <li><strong>Entity Framework</strong> (Data)</li>
                         <li>Secure Web APIs (Cybersecurity focus)</li>
                     </ul>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <img src="assets/icons/cpp.svg" alt="" class="card-icon">
+                </article>
+                <article class="card">
+                    <header class="card-header">
+                        <img src="assets/icons/cpp.svg" alt="" class="card-icon" aria-hidden="true">
                         <h3>Systems Engineering</h3>
-                    </div>
+                    </header>
                     <ul class="spec-list">
-                        <li><strong>C++11 - C++23</strong> (ISO Standards)</li>
+                        <li><strong>C++11  C++23</strong> (ISO Standards)</li>
                         <li>Undefined Behavior Elimination</li>
                         <li>Memory Safety Analysis</li>
                         <li>High-Performance Computing</li>
                     </ul>
-                </div>
-                <div class="card">
-                    <div class="card-header">
-                        <img src="assets/icons/infrastructure.svg" alt="" class="card-icon">
+                </article>
+                <article class="card">
+                    <header class="card-header">
+                        <img src="assets/icons/infrastructure.svg" alt="" class="card-icon" aria-hidden="true">
                         <h3>Infrastructure</h3>
-                    </div>
+                    </header>
                     <ul class="spec-list">
-                        <li><strong>Linux / Bash</strong> Scripting</li>
-                        <li><strong>Docker</strong> / CI/CD Pipelines</li>
-                        <li>Stack Overflow Top Contributor (80+ Answers)</li>
-                        <li>Arctic Code Vault Contributor</li>
+                        <li id="linux"><strong>Linux (Debian, Manjaro)</strong></li>
+                        <li id="unix"><strong>Unix (macOS, BSD)</strong> ShellScripting</li>
+                        <li id="docker"><strong>Docker</strong> CI/CD (GitHub Actions, Cloudflare Workers)</li>
+                        <li id="stackoverflow"><strong>Stack Overflow Top Contributor (80+ Answers)</strong></li>
+                        <li id="arcticcodevault"><strong>Arctic Code Vault Contributor</strong></li>
                     </ul>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- EXPERIENCE -->
-        <section class="section experience">
-            <h2 class="section-title">04 / Experience Base</h2>
+        <section class="section experience" id="experience" aria-labelledby="experience-title">
+            <h2 class="section-title" id="experience-title">04 / Experience Base</h2>
             <div class="timeline">
-                <div class="timeline-item">
-                    <span class="time">Feb 2025 - Present</span>
+                <article class="timeline-item">
+                    <time class="time">Feb 2025 - Present</time>
                     <div class="details">
-                        <h3>Full Stack .NET Developer (Cybersecurity)</h3>
+                        <h3>Full Stack <abbr title="dotnet">.NET</abbr> Developer (Cybersecurity)</h3>
                         <span class="loc">Technofutur TIC // Gosselies</span>
                         <p>Intensive enterprise development training. Building secure endpoints, managing SQL Server DBs, and deploying Angular frontends.</p>
                     </div>
-                </div>
-                <div class="timeline-item">
-                    <span class="time">2016-2024</span>
+                </article>
+                <article class="timeline-item">
+                    <time class="time">2016-2024</time>
                     <div class="details">
                         <h3>Independent Systems Engineer</h3>
                         <span class="loc">Open Source Community</span>
                         <p>Focused on compiler strictness, tooling (mkcxx), and critical infrastructure security (Bitcoin, eID). 1,000-year archive contributor.</p>
                     </div>
-                </div>
-                 <div class="timeline-item">
-                    <span class="time">2014 - 2016</span>
+                </article>
+                 <article class="timeline-item">
+                    <time class="time">2014 - 2016</time>
                     <div class="details">
                         <h3>Web Designer & Developer</h3>
                         <span class="loc">Linkebel // Institut Reine Astrid</span>
                         <p>Early career foundation in PHP, CSS, and visual design. Developed branding and custom CMS solutions.</p>
                     </div>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- CONTACT -->
-        <section class="section contact" id="contact">
-            <h2 class="section-title">05 / Contact</h2>
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+            <h2 class="section-title" id="contact-title">05 / Contact</h2>
             <div class="contact-grid">
                 <form id="contact-form" class="retro-form">
                     <div class="form-group">
@@ -185,7 +191,7 @@
                     <button type="submit" class="btn">
                         Send Message
                     </button>
-                    <div id="form-status"></div>
+                    <div id="form-status" aria-live="polite"></div>
                 </form>
 
                 <div class="direct-contact">
@@ -199,12 +205,12 @@
                             <img src="assets/icons/email.svg" alt="" class="icon">
                             <span>capobianco.be@gmail.com</span>
                         </a>
-                        <a href="https://linkedin.com/in/anthony-capobianco/" target="_blank" class="action-btn">
-                            <img src="assets/icons/linkedin.svg" alt="" class="icon">
+                        <a href="https://linkedin.com/in/anthony-capobianco/" target="_blank" class="action-btn" aria-label="LinkedIn Profile (opens in new tab)">
+                            <img src="assets/icons/linkedin.svg" alt="" class="icon" aria-hidden="true">
                             <span>LinkedIn Profile</span>
                         </a>
-                        <a href="https://github.com/ViralTaco" target="_blank" class="action-btn">
-                            <img src="assets/icons/github.svg" alt="" class="icon">
+                        <a href="https://github.com/ViralTaco" target="_blank" class="action-btn" aria-label="GitHub Profile (opens in new tab)">
+                            <img src="assets/icons/github.svg" alt="" class="icon" aria-hidden="true">
                             <span>GitHub / ViralTaco</span>
                         </a>
                     </div>
@@ -225,8 +231,9 @@
     </main>
 
     <!-- Cookie Banner -->
-    <div id="cookie-banner" class="cookie-banner hidden" style="position:fixed; bottom:20px; right:20px; background:white; padding:1.5rem; border:1px solid #ddd; box-shadow:0 5px 20px rgba(0,0,0,0.1); max-width:300px; z-index:100;">
-        <p style="font-size:0.85rem; margin-bottom:1rem;">This site uses local storage to save your preferences. No tracking pixels.</p>
+    <div id="cookie-banner" class="cookie-banner hidden" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc" style="position:fixed; bottom:20px; right:20px; background:white; padding:1.5rem; border:1px solid #ddd; box-shadow:0 5px 20px rgba(0,0,0,0.1); max-width:300px; z-index:100;">
+        <h3 id="cookie-title" class="sr-only" style="position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0;">Cookie Preferences</h3>
+        <p id="cookie-desc" style="font-size:0.85rem; margin-bottom:1rem;">This site uses local storage to save your preferences. No tracking pixels.</p>
         <button id="accept-cookies" class="btn" style="width:100%; font-size:0.8rem;">Acknowledge</button>
     </div>
 
