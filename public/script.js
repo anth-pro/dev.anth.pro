@@ -10,7 +10,39 @@ document.addEventListener('DOMContentLoaded', () => {
     initTelephony();
     initGSAP();
     initStickyHeader();
+    initSmoothScroll();
 });
+
+/* Smooth Scroll */
+function initSmoothScroll() {
+    const links = document.querySelectorAll('.nav-links a');
+    
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            
+            // Only handle internal links
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const targetId = href.substring(1);
+                const targetElement = document.getElementById(targetId);
+                
+                if (targetElement) {
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - (headerHeight + 20);
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update URL without jump
+                    history.pushState(null, null, href);
+                }
+            }
+        });
+    });
+}
 
 /* Contact Form Handling */
 function initForm() {
